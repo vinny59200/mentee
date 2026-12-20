@@ -106,11 +106,11 @@ svg:not(.photo) { stroke: currentColor; stroke-width: 2; fill: none; stroke-line
 h1 {
   width: max-content;
   font: 700 8.43cqw/1 Oswald, Impact, sans-serif;
-  letter-spacing: -.046em;
+  letter-spacing: -.01em;
   word-spacing: .038em;
-  -webkit-text-stroke: .031em;
+  -webkit-text-stroke: .027em;
   text-transform: uppercase;
-  transform: rotate(-1.9deg);
+  transform: rotate(-1.9deg) scaleX(.93);
   transform-origin: left center;
 }
 h1 span {
@@ -119,9 +119,10 @@ h1 span {
   margin: .101em 0 0 .025em;
   padding-inline: .04em;
   font-size: 1.44em;
-  letter-spacing: -.045em;
-  transform: skew(-7deg) rotate(-1.2deg);
-  -webkit-text-stroke: .045em;
+  letter-spacing: .012em;
+  transform: skew(-7deg) rotate(-1.2deg) scaleX(.97);
+  transform-origin: left center;
+  -webkit-text-stroke: .036em;
 }
 h1 span::before {
   content: "";
@@ -185,7 +186,7 @@ h1 span::before {
   background: var(--yellow);
   color: #080808;
   font-size: calc(var(--dot) * .47);
-  letter-spacing: -.065em;
+  letter-spacing: -.035em;
   font-variant-numeric: tabular-nums;
   -webkit-text-stroke: .05em;
   border-radius: 50%;
@@ -213,7 +214,7 @@ h1 span::before {
 h2 {
   font-size: clamp(1.36rem, 2.2vw, 1.815rem);
   line-height: 1.14;
-  letter-spacing: -.045em;
+  letter-spacing: -.035em;
   -webkit-text-stroke: .018em;
   text-wrap: pretty;
   margin-bottom: 5px;
@@ -263,6 +264,7 @@ h2 {
   mix-blend-mode: multiply;
 }
 span.sketch {
+  filter: contrast(1.32);
   background: url("assets/roadmap.webp") no-repeat;
   background-size: calc(100% * 1122 / 266) auto;
   background-position: calc(100% * (var(--x) - 133) / (1122 - 266))
@@ -281,7 +283,7 @@ li:is(:hover, :focus-within) .sketch { transform: scale(1.07) rotate(-3deg) }
 .check input {
   appearance: none;
   background: transparent;
-  border: 2px solid #a6a6a0;
+  border: 2px solid #878782;
   margin: 0;
   width: 29px;
   height: 29px;

@@ -27,3 +27,13 @@ is needed. All site assets use relative paths for GitHub Pages.
 
 The site entry point is `index.html` at the branch root. GitHub Pages can
 publish this folder directly. The `.nojekyll` file keeps it static.
+
+For a quick layout check, open [the responsive preview](tests/responsive.html)
+on your local server. It checks five viewport sizes, missing links and
+duplicate IDs. The main site never loads the test page.
+
+GitHub Pages publishes the **root of `gh-pages`** at
+[vinny59200.github.io/mentee/](https://vinny59200.github.io/mentee/).
+After committing on `main`, push the tested commit to both branches with
+`git push origin main main:gh-pages`. If either branch has diverged, review
+the remote changes before merging.

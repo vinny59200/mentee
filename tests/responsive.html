@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap layout checks</title>
+<style>
+  body { display: flex; gap: 12px; margin: 12px; font: 14px/1.5 system-ui; background: #e8e8e8 }
+  figure { margin: 0 }
+  iframe { display: block; border: 0; height: calc(100vh - 60px); background: white }
+  figcaption { padding-bottom: 8px; font-weight: bold }
+</style>
+<body>
+<script>
+  // Open independently after editing index.html. Never changes the visitor's progress.
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    const figure = document.createElement('figure');
+    const label = document.createElement('figcaption');
+    const frame = document.createElement('iframe');
+    label.textContent = frame.title = 'Roadmap at ' + width + 'px';
+    frame.width = width;
+    frame.addEventListener('load', async () => {
+      const doc = frame.contentDocument;
+      await doc.fonts.ready;
+      const errors = [];
+      const root = doc.documentElement;
+      const items = [...doc.querySelectorAll('#steps > li')];
+      const ids = new Set();
+      if (root.scrollWidth > root.clientWidth) errors.push('horizontal overflow');
+      if (!items.length) errors.push('no steps');
+      for (const item of items) {
+        if (!item.id || ids.has(item.id)) errors.push('missing or duplicate ID');
+        ids.add(item.id);
+        for (const selector of ['h2', 'a[href^="https://"]', 'input[type=checkbox]']) {
+          if (!item.querySelector(selector)) errors.push(item.id + ' missing ' + selector);
+        }
+      }
+      label.textContent = root.clientWidth + 'px · ' + (errors.join(', ') || items.length + ' steps · passed');
+      if (errors.length) label.style.color = 'darkred';
+    });
+    frame.src = '../';
+    figure.append(label, frame);
+    document.body.append(figure);
+  }
+</script>
+</body>
+</html>
